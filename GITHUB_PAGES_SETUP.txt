@@ -1,0 +1,17 @@
+GitHub Pages setup for this package
+=================================
+
+This package is preconfigured for a GitHub repo named:
+SlideScope
+
+Current Vite base:
+/SlideScope/
+
+If your actual GitHub repo name is different, change this one line in vite.config.ts:
+base: '/YOUR-REPO-NAME/'
+
+Then in GitHub:
+1. Push this repo to GitHub.
+2. Go to Settings -> Pages.
+3. Set Source to: GitHub Actions.
+4. Push to main or run the deploy workflow manually.
