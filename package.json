@@ -1,0 +1,33 @@
+{
+  "name": "slidescope",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test:shell": "node --test --experimental-strip-types tests/selection-state.test.ts tests/ui-preferences-state.test.ts tests/shell-style-boundary.test.ts tests/workspace-contracts.test.ts tests/shell-audit-support.test.ts tests/shell-resilience-contract.test.ts tests/shell-accessibility-contract.test.ts",
+    "test:stage2": "node --test --experimental-strip-types tests/project-history-state.test.ts tests/slides-inspector-transaction-contract.test.ts tests/slide-selection-geometry.test.ts tests/slides-canvas-selection-contract.test.ts tests/slides-text-editing-contract.test.ts tests/slides-shape-editing-contract.test.ts tests/slides-ownership-contract.test.ts tests/compare-state.test.ts tests/compare-workspace-contract.test.ts tests/export-payload-contract.test.ts tests/export-workspace-contract.test.ts tests/stage2-gate-support.test.ts",
+    "test:shell-smoke": "npm run build && node scripts/shell-smoke.mjs",
+    "validate:shell-gate": "npm run test:shell && npm run test:shell-smoke && npm run validate:workspace-contracts && npm run validate:shell-audit-support && node scripts/validate-shell-gate.mjs",
+    "test": "npm run validate:shell-gate",
+    "validate:workspace-contracts": "node scripts/validate-workspace-contracts.mjs",
+    "prepare:shell-audit": "node scripts/prepare-shell-audit.mjs",
+    "validate:shell-audit-support": "npm run prepare:shell-audit && node scripts/validate-shell-audit-support.mjs",
+    "prepare:stage2-audit": "node scripts/prepare-stage2-audit.mjs",
+    "validate:stage2-gate-support": "npm run prepare:stage2-audit && node scripts/validate-stage2-gate-support.mjs",
+    "validate:stage2-gate": "npm run test:stage2 && npm run validate:shell-gate && npm run validate:stage2-gate-support && node scripts/validate-stage2-gate.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

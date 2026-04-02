@@ -1,0 +1,241 @@
+/* Shared pane content, form, and inspector styling extracted from global.css for shell hardening. */
+
+.pane-header strong,
+.workspace-header h1,
+.workspace-header strong,
+.pane-section h3 {
+  color: var(--text-primary);
+}
+
+.pane-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.pane-section h3,
+.workspace-header h1,
+.section-title-block h1,
+.section-title-block h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.section-eyebrow,
+.list-card__eyebrow,
+.summary-card__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow-count {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.list-stack,
+.mini-list,
+.property-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+}
+
+.mini-list {
+  padding-left: 18px;
+}
+
+.property-list > div {
+  display: grid;
+  gap: 2px;
+}
+
+.property-list dt {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.property-list dd {
+  margin: 0;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+}
+
+.inspector-grid {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.inspector-grid--two-up {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.inspector-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inspector-field--stacked {
+  gap: 8px;
+}
+
+.inspector-field--toggle {
+  justify-content: space-between;
+}
+
+.inspector-field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+.inspector-field--checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+.inspector-field span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.inspector-field input,
+.inspector-field textarea,
+.inspector-field select {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.inspector-field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.inspector-field--toggle input {
+  width: auto;
+  align-self: flex-start;
+}
+
+.inline-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.inline-field span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.inline-field input,
+.inline-field select {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.inline-field--wide {
+  flex: 1;
+}
+
+.inline-field--wide input {
+  width: 100%;
+}
+
+.token-binding-field {
+  display: grid;
+  gap: 6px;
+}
+
+.token-binding-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.token-binding-status code {
+  font-size: 11px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+@media (max-width: 1120px) {
+  .inspector-grid--two-up {
+    grid-template-columns: 1fr;
+  }
+}
